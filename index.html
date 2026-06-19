@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#171a2b" />
+  <title>Block Out — Color Sort Puzzle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud">
+      <div class="hud-cell">
+        <span class="hud-label">Level</span>
+        <span id="hud-level" class="hud-value">1</span>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">Moves</span>
+        <span id="hud-moves" class="hud-value">0</span>
+      </div>
+      <div id="hud-timer" class="hud-cell hud-timer">
+        <span class="hud-label">Time</span>
+        <span id="hud-time" class="hud-value">0:00</span>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-sound" class="icon-btn" title="Sound on/off" aria-label="Toggle sound">🔊</button>
+        <button id="btn-restart" class="icon-btn" title="Restart level" aria-label="Restart level">↻</button>
+        <button id="btn-help" class="icon-btn" title="How to play" aria-label="How to play">?</button>
+      </div>
+    </header>
+
+    <div class="board-wrap">
+      <canvas id="board" width="520" height="520"></canvas>
+    </div>
+
+    <footer class="footbar">
+      <button id="btn-prev" class="text-btn">‹ Prev</button>
+      <p class="tagline">No lives · no waiting · play forever</p>
+      <button id="btn-next" class="text-btn">Next ›</button>
+    </footer>
+  </div>
+
+  <!-- Overlays -->
+  <div id="overlay-start" class="overlay">
+    <div class="card">
+      <h1>Block&nbsp;Out<span class="accent">!</span></h1>
+      <p class="subtitle">Color Sort Puzzle</p>
+      <ul class="how">
+        <li>🎨 Slide each colored block out through the matching-colored <b>gate</b> in the wall.</li>
+        <li>👆 Drag (or swipe) a block up / down / left / right. It slides until a wall or another block stops it.</li>
+        <li>🏁 Clear every block before the timer runs out.</li>
+        <li>♾️ <b>No lives. No 30-minute waits.</b> Lose? Tap retry and go again — instantly.</li>
+      </ul>
+      <button id="btn-play" class="primary-btn">Play</button>
+    </div>
+  </div>
+
+  <div id="overlay-win" class="overlay hidden">
+    <div class="card">
+      <div class="big-emoji">🎉</div>
+      <h2>Level Cleared!</h2>
+      <p id="win-stats" class="stats"></p>
+      <div class="row">
+        <button id="btn-replay" class="ghost-btn">Replay</button>
+        <button id="btn-continue" class="primary-btn">Next Level ›</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay-lose" class="overlay hidden">
+    <div class="card">
+      <div class="big-emoji">⏱️</div>
+      <h2 id="lose-title">Time's Up!</h2>
+      <p class="stats">No waiting here — jump right back in.</p>
+      <button id="btn-retry" class="primary-btn">Retry Now</button>
+    </div>
+  </div>
+
+  <div id="overlay-help" class="overlay hidden">
+    <div class="card">
+      <h2>How to Play</h2>
+      <ul class="how">
+        <li>Each block must leave through a wall gate of the <b>same color</b>.</li>
+        <li>Drag/swipe a block in a direction; it slides in a straight line until something stops it.</li>
+        <li>If it reaches a gate of its own color, it pops out. 🎯</li>
+        <li>Plan the order — blocks can trap each other!</li>
+        <li>On desktop you can also click a block and use the arrow keys.</li>
+      </ul>
+      <button id="btn-help-close" class="primary-btn">Got it</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
